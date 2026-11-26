@@ -1,0 +1,1242 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextStop — Complaints &amp; Feedback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Lora:ital@1&amp;family=Montserrat:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style data-stitch-css-vh="eb1cc38613101229===
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS
+       ========================================================================== */
+    :root {
+      --ink: #283845;        /* dominant dark background, text on amber */
+      --ink-deep: #1B2731;   /* footer, inset panels, borders on ink */
+      --amber: #FFA649;      /* dominant bright surface, text on ink, accents */
+      --amber-pale: #FFD6A8; /* inputs, card fills on amber sections */
+
+      --font-display: &#39;Chorus&#39;, &#39;Anton&#39;, sans-serif;
+      --font-accent: &#39;Lora&#39;, serif;
+      --font-body: &#39;Montserrat&#39;, sans-serif;
+
+      --radius: 6px;
+      --border-thick: 3px;
+      --rule-thick: 4px;
+      --shadow-ink: 6px 6px 0 var(--ink-deep);
+      --shadow-amber: 6px 6px 0 var(--amber);
+      --max-width: 1280px;
+    }
+
+    /* ==========================================================================
+       2. RESET &amp; BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--amber);
+      background-color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       3. TYPOGRAPHY &amp; SURFACES
+       ========================================================================== */
+    .display-title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      font-size: clamp(4rem, 12vw, 11rem);
+      font-weight: 400;
+    }
+
+    .display-heading {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.015em;
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      font-weight: 400;
+    }
+
+    .editorial-sub {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .label-small {
+      font-family: var(--font-body);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+    }
+
+    .surface-ink {
+      background-color: var(--ink);
+      color: var(--amber);
+      background-image: url(&#34;data:image/svg+xml,%3Csvg width=&#39;16&#39; height=&#39;16&#39; viewBox=&#39;0 0 16 16&#39; xmlns=&#39;http://www.w3.org/2000/svg&#39;%3E%3Ccircle cx=&#39;2&#39; cy=&#39;2&#39; r=&#39;1.2&#39; fill=&#39;%23FFA649&#39; fill-opacity=&#39;0.05&#39;/%3E%3C/svg%3E&#34;);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ==========================================================================
+       4. SHARED COMPONENTS (BUTTONS, BADGES, CARDS, INPUTS)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: var(--border-thick) solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-on-amber {
+      background-color: var(--ink);
+      color: var(--amber);
+      border-color: var(--ink-deep);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .btn-on-amber:hover,
+    .btn-on-amber:focus-visible {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 var(--ink-deep);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .card-on-amber {
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-ink);
+      padding: 2rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      color: var(--ink);
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .input-control::placeholder {
+      color: var(--ink);
+      opacity: 0.65;
+    }
+
+    .input-control:focus {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    textarea.input-control {
+      min-height: 7.5rem;
+      resize: vertical;
+    }
+
+    /* Radio Square Toggle Blocks */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .toggle-option {
+      position: relative;
+    }
+
+    .toggle-option input[type=&#34;radio&#34;] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .toggle-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.9rem 0.75rem;
+      min-height: 4.25rem;
+      border-radius: var(--radius);
+      border: var(--border-thick) solid var(--ink);
+      background-color: var(--amber);
+      color: var(--ink);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    .toggle-option input[type=&#34;radio&#34;]:checked + label {
+      background-color: var(--ink);
+      color: var(--amber);
+      box-shadow: 4px 4px 0 var(--ink-deep);
+      transform: translate(-2px, -2px);
+    }
+
+    .toggle-option input[type=&#34;radio&#34;]:focus-visible + label {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       5. SHARED HEADER &amp; FOOTER
+       ========================================================================== */
+    .site-header {
+      background-color: var(--ink);
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 0.9rem 1.5rem;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 2.25rem;
+      height: 2.25rem;
+      background-color: var(--amber);
+      color: var(--ink);
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      border: 2px solid var(--ink-deep);
+    }
+
+    .brand-text {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      border: 2px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      border-color: var(--amber);
+      outline: none;
+    }
+
+    .nav-link.active {
+      background-color: var(--amber);
+      color: var(--ink);
+      border-color: var(--ink-deep);
+    }
+
+    .site-footer {
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border-top: var(--rule-thick) solid var(--amber);
+      padding: 3.5rem 0 2rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .footer-watermark {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 16vw, 13rem);
+      line-height: 0.85;
+      color: var(--amber);
+      opacity: 0.1;
+      text-transform: uppercase;
+      user-select: none;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--ink);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-nav a {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+    }
+
+    .footer-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--amber-pale);
+    }
+
+    /* ==========================================================================
+       6. CSS-ONLY MOTION
+       ========================================================================== */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes wipeFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .anim-slide-up {
+      animation: slideUpFade 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .anim-delay-1 { animation-delay: 0.08s; }
+
+    .anim-wipe {
+      animation: wipeFromLeft 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-slide-up,
+      .anim-wipe {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    /* ==========================================================================
+       7. PAGE 5: COMPLAINTS (complaints.html)
+       ========================================================================== */
+    .complaints-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 82vh;
+    }
+
+    .complaints-left {
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    /* Grid-breaking oversized display title */
+    .complaints-bleed-title {
+      width: 112%;
+      position: relative;
+      z-index: 4;
+    }
+
+    .complaints-right {
+      background-color: var(--amber);
+      color: var(--ink);
+      padding: 4rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .complaints-form-wrap {
+      width: 100%;
+      max-width: 34rem;
+    }
+
+    .contact-blocks {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .contact-rect {
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      background-color: var(--ink-deep);
+    }
+
+    .thank-you-box {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+      box-shadow: var(--shadow-ink);
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .complaints-split {
+        grid-template-columns: 1fr;
+      }
+
+      .complaints-bleed-title {
+        width: 100%;
+      }
+
+      .complaints-right {
+        border-left: none;
+        border-top: var(--rule-thick) solid var(--ink-deep);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .main-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-link {
+        width: 100%;
+        text-align: left;
+      }
+
+      .complaints-left,
+      .complaints-right {
+        padding: 2.5rem 1.25rem;
+      }
+
+      .toggle-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  ">
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS
+       ========================================================================== */
+    :root {
+      --ink: #283845;        /* dominant dark background, text on amber */
+      --ink-deep: #1B2731;   /* footer, inset panels, borders on ink */
+      --amber: #FFA649;      /* dominant bright surface, text on ink, accents */
+      --amber-pale: #FFD6A8; /* inputs, card fills on amber sections */
+
+      --font-display: 'Chorus', 'Anton', sans-serif;
+      --font-accent: 'Lora', serif;
+      --font-body: 'Montserrat', sans-serif;
+
+      --radius: 6px;
+      --border-thick: 3px;
+      --rule-thick: 4px;
+      --shadow-ink: 6px 6px 0 var(--ink-deep);
+      --shadow-amber: 6px 6px 0 var(--amber);
+      --max-width: 1280px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--amber);
+      background-color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       3. TYPOGRAPHY & SURFACES
+       ========================================================================== */
+    .display-title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      font-size: clamp(4rem, 12vw, 11rem);
+      font-weight: 400;
+    }
+
+    .display-heading {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.015em;
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      font-weight: 400;
+    }
+
+    .editorial-sub {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .label-small {
+      font-family: var(--font-body);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+    }
+
+    .surface-ink {
+      background-color: var(--ink);
+      color: var(--amber);
+      background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.2' fill='%23FFA649' fill-opacity='0.05'/%3E%3C/svg%3E");
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ==========================================================================
+       4. SHARED COMPONENTS (BUTTONS, BADGES, CARDS, INPUTS)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: var(--border-thick) solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-on-amber {
+      background-color: var(--ink);
+      color: var(--amber);
+      border-color: var(--ink-deep);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .btn-on-amber:hover,
+    .btn-on-amber:focus-visible {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 var(--ink-deep);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .card-on-amber {
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-ink);
+      padding: 2rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      color: var(--ink);
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .input-control::placeholder {
+      color: var(--ink);
+      opacity: 0.65;
+    }
+
+    .input-control:focus {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    textarea.input-control {
+      min-height: 7.5rem;
+      resize: vertical;
+    }
+
+    /* Radio Square Toggle Blocks */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .toggle-option {
+      position: relative;
+    }
+
+    .toggle-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .toggle-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.9rem 0.75rem;
+      min-height: 4.25rem;
+      border-radius: var(--radius);
+      border: var(--border-thick) solid var(--ink);
+      background-color: var(--amber);
+      color: var(--ink);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    .toggle-option input[type="radio"]:checked + label {
+      background-color: var(--ink);
+      color: var(--amber);
+      box-shadow: 4px 4px 0 var(--ink-deep);
+      transform: translate(-2px, -2px);
+    }
+
+    .toggle-option input[type="radio"]:focus-visible + label {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       5. SHARED HEADER & FOOTER
+       ========================================================================== */
+    .site-header {
+      background-color: var(--ink);
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 0.9rem 1.5rem;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 2.25rem;
+      height: 2.25rem;
+      background-color: var(--amber);
+      color: var(--ink);
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      border: 2px solid var(--ink-deep);
+    }
+
+    .brand-text {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      border: 2px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      border-color: var(--amber);
+      outline: none;
+    }
+
+    .nav-link.active {
+      background-color: var(--amber);
+      color: var(--ink);
+      border-color: var(--ink-deep);
+    }
+
+    .site-footer {
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border-top: var(--rule-thick) solid var(--amber);
+      padding: 3.5rem 0 2rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .footer-watermark {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 16vw, 13rem);
+      line-height: 0.85;
+      color: var(--amber);
+      opacity: 0.1;
+      text-transform: uppercase;
+      user-select: none;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--ink);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-nav a {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+    }
+
+    .footer-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--amber-pale);
+    }
+
+    /* ==========================================================================
+       6. CSS-ONLY MOTION
+       ========================================================================== */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes wipeFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .anim-slide-up {
+      animation: slideUpFade 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .anim-delay-1 { animation-delay: 0.08s; }
+
+    .anim-wipe {
+      animation: wipeFromLeft 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-slide-up,
+      .anim-wipe {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    /* ==========================================================================
+       7. PAGE 5: COMPLAINTS (complaints.html)
+       ========================================================================== */
+    .complaints-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 839px;
+    }
+
+    .complaints-left {
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    /* Grid-breaking oversized display title */
+    .complaints-bleed-title {
+      width: 112%;
+      position: relative;
+      z-index: 4;
+    }
+
+    .complaints-right {
+      background-color: var(--amber);
+      color: var(--ink);
+      padding: 4rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .complaints-form-wrap {
+      width: 100%;
+      max-width: 34rem;
+    }
+
+    .contact-blocks {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .contact-rect {
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      background-color: var(--ink-deep);
+    }
+
+    .thank-you-box {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+      box-shadow: var(--shadow-ink);
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .complaints-split {
+        grid-template-columns: 1fr;
+      }
+
+      .complaints-bleed-title {
+        width: 100%;
+      }
+
+      .complaints-right {
+        border-left: none;
+        border-top: var(--rule-thick) solid var(--ink-deep);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .main-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-link {
+        width: 100%;
+        text-align: left;
+      }
+
+      .complaints-left,
+      .complaints-right {
+        padding: 2.5rem 1.25rem;
+      }
+
+      .toggle-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="surface-ink">
+
+  <!-- ========================================================================
+       SHARED HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark" aria-label="NextStop Metro Home">
+        <span class="brand-badge" aria-hidden="true">NS</span>
+        <span class="brand-text">NEXTSTOP</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Dashboard</a>
+        <a href="booking.html" class="nav-link">Booking</a>
+        <a href="terminals.html" class="nav-link">Terminals</a>
+        <a href="lost-found.html" class="nav-link">Lost &amp; Found</a>
+        <a href="complaints.html" class="nav-link active" aria-current="page">Complaints</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 1: SPLIT SCREEN (INK LEFT / AMBER RIGHT)
+         ====================================================================== -->
+    <section class="complaints-split" aria-label="Submit a complaint">
+      <!-- Left Ink Panel -->
+      <div class="complaints-left">
+        <div>
+          <span class="editorial-sub anim-slide-up">your voice matters</span>
+          <h1 class="display-title complaints-bleed-title anim-slide-up anim-delay-1">
+            WE&#39;RE<br>LISTENING
+          </h1>
+        </div>
+
+        <p style="font-size: 1rem; max-width: 30rem; color: var(--amber-pale);">
+          Share feedback about station cleanliness, ticketing machines, or platform staff. This is a front-end interface demonstration; no reports are transmitted.
+        </p>
+
+        <div class="contact-blocks">
+          <div class="contact-rect">
+            <p class="label-small">Support Phone (Sample)</p>
+            <p style="font-weight: 700; font-size: 1.05rem; margin-top: 0.25rem;">0800-000-000</p>
+          </div>
+          <div class="contact-rect">
+            <p class="label-small">Support Email (Sample)</p>
+            <p style="font-weight: 700; font-size: 1.05rem; margin-top: 0.25rem;">support@nextstop-demo.example</p>
+          </div>
+          <div class="contact-rect">
+            <p class="label-small">Desk Hours (Sample)</p>
+            <p style="font-weight: 700; font-size: 1.05rem; margin-top: 0.25rem;">Daily • 6:00 AM – 10:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Amber Panel -->
+      <div class="complaints-right">
+        <div class="complaints-form-wrap anim-wipe">
+          <form class="card-on-amber" action="#" method="post">
+            <p class="label-small" style="margin-bottom: 0.35rem;">Passenger Feedback</p>
+            <h2 class="display-heading" style="font-size: clamp(2rem, 4vw, 3.25rem); margin-bottom: 1.5rem;">
+              SUBMIT A COMPLAINT
+            </h2>
+
+            <div class="field-group">
+              <label for="complainantName" class="field-label">Name</label>
+              <input type="text" id="complainantName" name="complainantName" class="input-control" placeholder="Your full name" required>
+            </div>
+
+            <div class="field-group">
+              <label for="complainantContact" class="field-label">Contact Information</label>
+              <input type="text" id="complainantContact" name="complainantContact" class="input-control" placeholder="Phone number or email" required>
+            </div>
+
+            <fieldset class="field-group" style="border: 0;">
+              <legend class="field-label" style="margin-bottom: 0.45rem;">Complaint Category</legend>
+              <div class="toggle-grid">
+                <div class="toggle-option">
+                  <input type="radio" id="catStaff" name="complaintCategory" value="Staff Behaviour" checked>
+                  <label for="catStaff">Staff Behaviour</label>
+                </div>
+                <div class="toggle-option">
+                  <input type="radio" id="catCleanliness" name="complaintCategory" value="Cleanliness">
+                  <label for="catCleanliness">Cleanliness</label>
+                </div>
+                <div class="toggle-option">
+                  <input type="radio" id="catTickets" name="complaintCategory" value="Ticket Issues">
+                  <label for="catTickets">Ticket Issues</label>
+                </div>
+                <div class="toggle-option">
+                  <input type="radio" id="catOther" name="complaintCategory" value="Other">
+                  <label for="catOther">Other</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="field-group">
+              <label for="complaintDetails" class="field-label">Describe the Issue</label>
+              <textarea id="complaintDetails" name="complaintDetails" class="input-control" placeholder="Station, time, and what happened" required></textarea>
+            </div>
+
+            <button type="button" id="submitComplaint" class="btn btn-on-amber" style="width: 100%;">
+              <span>SUBMIT COMPLAINT</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <!-- Hidden Thank-You Box -->
+          <div id="thankYou" class="thank-you-box hidden" aria-live="polite">
+            <p class="display-heading" style="font-size: 2rem; margin-bottom: 0.5rem;">
+              Thank you. Your complaint form demo is complete.
+            </p>
+            <p class="label-small">This is not a real submission.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-watermark" aria-hidden="true">NEXTSTOP</div>
+      <div class="footer-bar">
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="index.html">Dashboard</a>
+          <a href="booking.html">Booking</a>
+          <a href="terminals.html">Terminals</a>
+          <a href="lost-found.html">Lost &amp; Found</a>
+          <a href="complaints.html">Complaints</a>
+        </nav>
+        <p class="footer-disclaimer">Front-end demo project. Not a real transport service.</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

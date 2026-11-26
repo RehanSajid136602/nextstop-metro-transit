@@ -1,0 +1,2812 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextStop — Metro Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Lora:ital@1&amp;family=Montserrat:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style data-stitch-css-vh="69dd9238687a2135===
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS
+       ========================================================================== */
+    :root {
+      --ink: #283845;        /* dominant dark background, text on amber */
+      --ink-deep: #1B2731;   /* footer, inset panels, borders on ink */
+      --amber: #FFA649;      /* dominant bright surface, text on ink, accents */
+      --amber-pale: #FFD6A8; /* inputs, card fills on amber sections */
+
+      --font-display: &#39;Chorus&#39;, &#39;Anton&#39;, sans-serif;
+      --font-accent: &#39;Lora&#39;, serif;
+      --font-body: &#39;Montserrat&#39;, sans-serif;
+
+      --radius: 6px;
+      --border-thick: 3px;
+      --rule-thick: 4px;
+      --shadow-ink: 6px 6px 0 var(--ink-deep);
+      --shadow-amber: 6px 6px 0 var(--amber);
+      --max-width: 1280px;
+    }
+
+    /* ==========================================================================
+       2. RESET &amp; BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--amber);
+      background-color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       3. TYPOGRAPHY &amp; SURFACES
+       ========================================================================== */
+    .display-title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      font-size: clamp(4rem, 12vw, 11rem);
+      font-weight: 400;
+    }
+
+    .display-heading {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.015em;
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      font-weight: 400;
+    }
+
+    .display-numeral {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.85;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      font-weight: 400;
+    }
+
+    .editorial-sub {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .label-small {
+      font-family: var(--font-body);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+    }
+
+    .surface-ink {
+      background-color: var(--ink);
+      color: var(--amber);
+      /* Subtle architectural halftone dot grid under 6% opacity */
+      background-image: url(&#34;data:image/svg+xml,%3Csvg width=&#39;16&#39; height=&#39;16&#39; viewBox=&#39;0 0 16 16&#39; xmlns=&#39;http://www.w3.org/2000/svg&#39;%3E%3Ccircle cx=&#39;2&#39; cy=&#39;2&#39; r=&#39;1.2&#39; fill=&#39;%23FFA649&#39; fill-opacity=&#39;0.05&#39;/%3E%3C/svg%3E&#34;);
+    }
+
+    .surface-amber {
+      background-color: var(--amber);
+      color: var(--ink);
+    }
+
+    .rule-top-ink {
+      border-top: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .rule-top-amber {
+      border-top: var(--rule-thick) solid var(--amber);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* ==========================================================================
+       4. SHARED COMPONENTS (BUTTONS, BADGES, CARDS, INPUTS)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: var(--border-thick) solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-on-ink {
+      background-color: var(--amber);
+      color: var(--ink);
+      border-color: var(--ink-deep);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .btn-on-ink:hover,
+    .btn-on-ink:focus-visible {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 var(--ink-deep);
+    }
+
+    .btn-on-amber {
+      background-color: var(--ink);
+      color: var(--amber);
+      border-color: var(--ink-deep);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .btn-on-amber:hover,
+    .btn-on-amber:focus-visible {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 var(--ink-deep);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .badge-square {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.75rem;
+      height: 2.75rem;
+      padding: 0 0.5rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .badge-ink {
+      background-color: var(--ink);
+      color: var(--amber);
+      border: var(--border-thick) solid var(--ink-deep);
+    }
+
+    .badge-amber {
+      background-color: var(--amber);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink-deep);
+    }
+
+    .card-on-amber {
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-ink);
+      padding: 1.75rem;
+    }
+
+    .card-on-ink {
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-amber);
+      padding: 1.75rem;
+    }
+
+    .tag-box {
+      display: inline-block;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tag-on-ink {
+      border: var(--border-thick) solid var(--amber);
+      color: var(--amber);
+      background-color: var(--ink-deep);
+    }
+
+    .tag-on-amber {
+      border: var(--border-thick) solid var(--ink);
+      color: var(--ink);
+      background-color: var(--amber-pale);
+    }
+
+    /* Form Fields */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      color: var(--ink);
+    }
+
+    .field-label-light {
+      color: var(--amber);
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .input-control::placeholder {
+      color: var(--ink);
+      opacity: 0.65;
+    }
+
+    .input-control:focus {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    textarea.input-control {
+      min-height: 7.5rem;
+      resize: vertical;
+    }
+
+    /* Radio Square Toggle Blocks */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .toggle-option {
+      position: relative;
+    }
+
+    .toggle-option input[type=&#34;radio&#34;] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .toggle-option label {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1rem;
+      min-height: 4.5rem;
+      border-radius: var(--radius);
+      border: var(--border-thick) solid var(--ink);
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    .toggle-option input[type=&#34;radio&#34;]:checked + label {
+      background-color: var(--ink);
+      color: var(--amber);
+      box-shadow: 4px 4px 0 var(--ink-deep);
+      transform: translate(-2px, -2px);
+    }
+
+    .toggle-option input[type=&#34;radio&#34;]:focus-visible + label {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       5. SHARED HEADER &amp; FOOTER
+       ========================================================================== */
+    .site-header {
+      background-color: var(--ink);
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 0.9rem 1.5rem;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 2.25rem;
+      height: 2.25rem;
+      background-color: var(--amber);
+      color: var(--ink);
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      border: 2px solid var(--ink-deep);
+    }
+
+    .brand-text {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      border: 2px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      border-color: var(--amber);
+      outline: none;
+    }
+
+    .nav-link.active {
+      background-color: var(--amber);
+      color: var(--ink);
+      border-color: var(--ink-deep);
+    }
+
+    .site-footer {
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border-top: var(--rule-thick) solid var(--amber);
+      padding: 3.5rem 0 2rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .footer-watermark {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 16vw, 13rem);
+      line-height: 0.85;
+      color: var(--amber);
+      opacity: 0.1;
+      text-transform: uppercase;
+      user-select: none;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--ink);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-nav a {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+    }
+
+    .footer-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--amber-pale);
+    }
+
+    /* ==========================================================================
+       6. CSS-ONLY MOTION
+       ========================================================================== */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes wipeFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes drawRoute {
+      from {
+        stroke-dashoffset: 1600;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .anim-slide-up {
+      animation: slideUpFade 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .anim-delay-1 { animation-delay: 0.08s; }
+    .anim-delay-2 { animation-delay: 0.18s; }
+    .anim-delay-3 { animation-delay: 0.28s; }
+
+    .anim-wipe {
+      animation: wipeFromLeft 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .route-draw {
+      stroke-dasharray: 1600;
+      stroke-dashoffset: 0;
+      animation: drawRoute 1.4s ease-out both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-slide-up,
+      .anim-wipe,
+      .route-draw {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+      * {
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    /* ==========================================================================
+       7. PAGE 1: DASHBOARD (index.html)
+       ========================================================================== */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 72vh;
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .hero-left {
+      background-color: var(--amber);
+      color: var(--ink);
+      padding: 4rem 2.5rem 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Grid-breaking headline bleeding into the right ink half */
+    .hero-bleed-title {
+      width: 118%;
+      position: relative;
+      z-index: 5;
+      color: var(--ink);
+      text-shadow: 4px 4px 0 var(--amber-pale);
+    }
+
+    .hero-right {
+      background-color: var(--ink);
+      color: var(--amber);
+      padding: 4rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url(&#34;data:image/svg+xml,%3Csvg width=&#39;16&#39; height=&#39;16&#39; viewBox=&#39;0 0 16 16&#39; xmlns=&#39;http://www.w3.org/2000/svg&#39;%3E%3Ccircle cx=&#39;2&#39; cy=&#39;2&#39; r=&#39;1.2&#39; fill=&#39;%23FFA649&#39; fill-opacity=&#39;0.05&#39;/%3E%3C/svg%3E&#34;);
+    }
+
+    .platform-sign-panel {
+      width: 100%;
+      max-width: 28rem;
+      background-color: var(--ink-deep);
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-amber);
+      padding: 2rem;
+    }
+
+    .route-preview-band {
+      padding: 3.5rem 0;
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .route-preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .route-preview-track {
+      position: relative;
+      padding: 2rem 0;
+    }
+
+    .route-preview-svg {
+      width: 100%;
+      height: 90px;
+      display: block;
+    }
+
+    .route-preview-nodes {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .preview-stop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.5rem;
+    }
+
+    .preview-stop-terminal .badge-square {
+      min-width: 3.5rem;
+      height: 3.5rem;
+      font-size: 1rem;
+      box-shadow: 4px 4px 0 var(--ink-deep);
+    }
+
+    .preview-stop-name {
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Quick-Link Asymmetric Grid */
+    .quick-links-section {
+      padding: 4.5rem 0;
+    }
+
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    .ql-card {
+      background-color: var(--ink-deep);
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-amber);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 15rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ql-card:hover {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 var(--amber);
+    }
+
+    .ql-card-1 { grid-column: span 7; min-height: 18rem; }
+    .ql-card-2 { grid-column: span 5; min-height: 18rem; }
+    .ql-card-3 { grid-column: span 4; }
+    .ql-card-4 { grid-column: span 8; }
+
+    .ql-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .ql-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 2rem;
+    }
+
+    .ql-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    /* Service Status Ticker */
+    .ticker-band {
+      padding: 2rem 0;
+    }
+
+    .ticker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .ticker-cell {
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+      padding: 1.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       8. PAGE 2: BOOKING (booking.html)
+       ========================================================================== */
+    .booking-section {
+      padding: 4rem 0 5rem;
+    }
+
+    .booking-left {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1.5rem;
+    }
+
+    .booking-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .booking-right {
+      grid-column: span 7;
+    }
+
+    .ticket-panel {
+      background-color: var(--amber);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink-deep);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-amber);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      overflow: hidden;
+    }
+
+    .ticket-form-side {
+      padding: 2rem;
+    }
+
+    .ticket-summary-side {
+      padding: 2rem;
+      background-color: var(--amber-pale);
+      border-left: 4px dashed var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .fare-box {
+      border-top: var(--border-thick) solid var(--ink);
+      border-bottom: var(--border-thick) solid var(--ink);
+      padding: 1.25rem 0;
+    }
+
+    .fare-amount {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      line-height: 0.9;
+      color: var(--ink);
+    }
+
+    .boarding-pass {
+      margin-top: 2rem;
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-amber);
+      padding: 2rem;
+    }
+
+    .boarding-pass-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+      padding: 1.25rem 0;
+      border-top: 2px dashed var(--amber);
+      border-bottom: 2px dashed var(--amber);
+    }
+
+    /* ==========================================================================
+       9. PAGE 3: TERMINALS &amp; STATIONS (terminals.html)
+       ========================================================================== */
+    .terminals-hero {
+      padding: 3.5rem 0 2.5rem;
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+      overflow: hidden;
+    }
+
+    .terminals-hero-title {
+      width: 106%;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-bar-wrap {
+      max-width: 30rem;
+      margin-top: 1rem;
+    }
+
+    .route-diagram-section {
+      padding: 4rem 0;
+      border-bottom: var(--rule-thick) solid var(--amber);
+    }
+
+    .diagram-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Desktop 3-row Snaking Metro Diagram */
+    .metro-map-desktop {
+      position: relative;
+      padding: 2rem 0;
+    }
+
+    .metro-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 0.5rem;
+      padding: 3.25rem 0;
+      align-items: center;
+    }
+
+    .metro-row-line {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      top: 50%;
+      height: 8px;
+      background-color: var(--amber);
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+
+    /* 45-degree bend connectors between rows */
+    .metro-bend-right {
+      position: relative;
+      height: 56px;
+      margin: -24px 0;
+    }
+
+    .metro-bend-left {
+      position: relative;
+      height: 56px;
+      margin: -24px 0;
+    }
+
+    .station {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .station:hover,
+    .station:focus-visible {
+      transform: scale(1.15);
+      z-index: 10;
+      outline: none;
+    }
+
+    .station-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: var(--radius);
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border: 3px solid var(--amber);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .station:hover .station-code,
+    .station:focus-visible .station-code {
+      background-color: var(--amber);
+      color: var(--ink);
+      border-color: var(--ink-deep);
+    }
+
+    .station-terminal .station-code {
+      width: 4.1rem;
+      height: 4.1rem;
+      background-color: var(--amber);
+      color: var(--ink);
+      border: 3px solid var(--ink-deep);
+      box-shadow: 5px 5px 0 var(--amber-pale);
+      font-size: 0.92rem;
+    }
+
+    .station-terminal:hover .station-code,
+    .station-terminal:focus-visible .station-code {
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .station-name {
+      position: absolute;
+      width: 7.5rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      color: var(--amber-pale);
+    }
+
+    .station-above .station-name {
+      bottom: 100%;
+      margin-bottom: 0.55rem;
+    }
+
+    .station-below .station-name {
+      top: 100%;
+      margin-top: 0.55rem;
+    }
+
+    .terminal-flag {
+      position: absolute;
+      bottom: calc(100% + 2.1rem);
+      background-color: var(--amber);
+      color: var(--ink);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 0.18rem 0.45rem;
+      border-radius: 4px;
+      border: 2px solid var(--ink-deep);
+    }
+
+    /* Terminal Cards Section */
+    .terminal-cards-section {
+      padding: 4.5rem 0;
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .terminal-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .terminal-card-offset {
+      margin-top: 3rem;
+    }
+
+    .facility-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.25rem 0;
+    }
+
+    /* Service Info &amp; Travel Tips */
+    .service-info-section {
+      padding: 4rem 0;
+      border-bottom: var(--rule-thick) solid var(--amber);
+    }
+
+    .service-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .tips-section {
+      padding: 4rem 0;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .tip-card {
+      border-top: var(--rule-thick) solid var(--ink);
+      padding-top: 1.25rem;
+    }
+
+    /* ==========================================================================
+       10. PAGE 4: LOST &amp; FOUND (lost-found.html)
+       ========================================================================== */
+    .lf-hero {
+      padding: 4rem 0;
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .lf-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+
+    .lf-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+    }
+
+    .lf-form-section {
+      padding: 4.5rem 0;
+    }
+
+    .lf-found-section {
+      padding: 4.5rem 0;
+      border-top: var(--rule-thick) solid var(--ink-deep);
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .found-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin-top: 2rem;
+      align-items: start;
+    }
+
+    .found-card-stagger {
+      margin-top: 2.25rem;
+    }
+
+    .found-thumb {
+      width: 100%;
+      height: 11rem;
+      background-color: var(--ink);
+      border: var(--border-thick) solid var(--ink-deep);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .lf-closing {
+      padding: 3.5rem 0;
+    }
+
+    /* ==========================================================================
+       11. PAGE 5: COMPLAINTS (complaints.html)
+       ========================================================================== */
+    .complaints-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 82vh;
+    }
+
+    .complaints-left {
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .complaints-right {
+      background-color: var(--amber);
+      color: var(--ink);
+      padding: 4rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .contact-blocks {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .contact-rect {
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      background-color: var(--ink-deep);
+    }
+
+    .thank-you-box {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+      box-shadow: var(--shadow-ink);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-split,
+      .complaints-split,
+      .ticket-panel,
+      .terminal-cards-grid,
+      .service-info-grid,
+      .found-grid,
+      .lf-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-bleed-title {
+        width: 100%;
+      }
+
+      .booking-left,
+      .booking-right {
+        grid-column: span 12;
+      }
+
+      .ticket-summary-side {
+        border-left: none;
+        border-top: 4px dashed var(--ink);
+      }
+
+      .ql-card-1,
+      .ql-card-2,
+      .ql-card-3,
+      .ql-card-4 {
+        grid-column: span 12;
+        min-height: 13rem;
+      }
+
+      .ticker-grid,
+      .tips-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .terminal-card-offset,
+      .found-card-stagger {
+        margin-top: 0;
+      }
+
+      .complaints-right {
+        border-left: none;
+        border-top: var(--rule-thick) solid var(--ink-deep);
+      }
+
+      /* Mobile Vertical Metro Route Diagram */
+      .metro-row {
+        grid-template-columns: 1fr;
+        padding: 0 0 0 2.5rem;
+        gap: 1.5rem;
+      }
+
+      .metro-row-line {
+        left: 1.5rem;
+        right: auto;
+        top: 0;
+        bottom: 0;
+        width: 8px;
+        height: 100%;
+        transform: none;
+      }
+
+      .metro-bend-right,
+      .metro-bend-left {
+        display: none;
+      }
+
+      .station {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 1rem;
+      }
+
+      .station-above .station-name,
+      .station-below .station-name {
+        position: static;
+        width: auto;
+        margin: 0;
+        text-align: left;
+      }
+
+      .terminal-flag {
+        position: static;
+        margin-left: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .main-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-link {
+        width: 100%;
+        text-align: left;
+      }
+
+      .route-preview-nodes {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+      }
+
+      .ticker-grid,
+      .tips-grid,
+      .toggle-grid,
+      .boarding-pass-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-left,
+      .hero-right,
+      .complaints-left,
+      .complaints-right {
+        padding: 2.5rem 1.25rem;
+      }
+    }
+  ">
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS
+       ========================================================================== */
+    :root {
+      --ink: #283845;        /* dominant dark background, text on amber */
+      --ink-deep: #1B2731;   /* footer, inset panels, borders on ink */
+      --amber: #FFA649;      /* dominant bright surface, text on ink, accents */
+      --amber-pale: #FFD6A8; /* inputs, card fills on amber sections */
+
+      --font-display: 'Chorus', 'Anton', sans-serif;
+      --font-accent: 'Lora', serif;
+      --font-body: 'Montserrat', sans-serif;
+
+      --radius: 6px;
+      --border-thick: 3px;
+      --rule-thick: 4px;
+      --shadow-ink: 6px 6px 0 var(--ink-deep);
+      --shadow-amber: 6px 6px 0 var(--amber);
+      --max-width: 1280px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--amber);
+      background-color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       3. TYPOGRAPHY & SURFACES
+       ========================================================================== */
+    .display-title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      font-size: clamp(4rem, 12vw, 11rem);
+      font-weight: 400;
+    }
+
+    .display-heading {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.015em;
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      font-weight: 400;
+    }
+
+    .display-numeral {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.85;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      font-weight: 400;
+    }
+
+    .editorial-sub {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .label-small {
+      font-family: var(--font-body);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+    }
+
+    .surface-ink {
+      background-color: var(--ink);
+      color: var(--amber);
+      /* Subtle architectural halftone dot grid under 6% opacity */
+      background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.2' fill='%23FFA649' fill-opacity='0.05'/%3E%3C/svg%3E");
+    }
+
+    .surface-amber {
+      background-color: var(--amber);
+      color: var(--ink);
+    }
+
+    .rule-top-ink {
+      border-top: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .rule-top-amber {
+      border-top: var(--rule-thick) solid var(--amber);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* ==========================================================================
+       4. SHARED COMPONENTS (BUTTONS, BADGES, CARDS, INPUTS)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: var(--border-thick) solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-on-ink {
+      background-color: var(--amber);
+      color: var(--ink);
+      border-color: var(--ink-deep);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .btn-on-ink:hover,
+    .btn-on-ink:focus-visible {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 var(--ink-deep);
+    }
+
+    .btn-on-amber {
+      background-color: var(--ink);
+      color: var(--amber);
+      border-color: var(--ink-deep);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .btn-on-amber:hover,
+    .btn-on-amber:focus-visible {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 var(--ink-deep);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .badge-square {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.75rem;
+      height: 2.75rem;
+      padding: 0 0.5rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .badge-ink {
+      background-color: var(--ink);
+      color: var(--amber);
+      border: var(--border-thick) solid var(--ink-deep);
+    }
+
+    .badge-amber {
+      background-color: var(--amber);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink-deep);
+    }
+
+    .card-on-amber {
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-ink);
+      padding: 1.75rem;
+    }
+
+    .card-on-ink {
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-amber);
+      padding: 1.75rem;
+    }
+
+    .tag-box {
+      display: inline-block;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tag-on-ink {
+      border: var(--border-thick) solid var(--amber);
+      color: var(--amber);
+      background-color: var(--ink-deep);
+    }
+
+    .tag-on-amber {
+      border: var(--border-thick) solid var(--ink);
+      color: var(--ink);
+      background-color: var(--amber-pale);
+    }
+
+    /* Form Fields */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      color: var(--ink);
+    }
+
+    .field-label-light {
+      color: var(--amber);
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .input-control::placeholder {
+      color: var(--ink);
+      opacity: 0.65;
+    }
+
+    .input-control:focus {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    textarea.input-control {
+      min-height: 7.5rem;
+      resize: vertical;
+    }
+
+    /* Radio Square Toggle Blocks */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .toggle-option {
+      position: relative;
+    }
+
+    .toggle-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .toggle-option label {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1rem;
+      min-height: 4.5rem;
+      border-radius: var(--radius);
+      border: var(--border-thick) solid var(--ink);
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    .toggle-option input[type="radio"]:checked + label {
+      background-color: var(--ink);
+      color: var(--amber);
+      box-shadow: 4px 4px 0 var(--ink-deep);
+      transform: translate(-2px, -2px);
+    }
+
+    .toggle-option input[type="radio"]:focus-visible + label {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       5. SHARED HEADER & FOOTER
+       ========================================================================== */
+    .site-header {
+      background-color: var(--ink);
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 0.9rem 1.5rem;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 2.25rem;
+      height: 2.25rem;
+      background-color: var(--amber);
+      color: var(--ink);
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      border: 2px solid var(--ink-deep);
+    }
+
+    .brand-text {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      border: 2px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      border-color: var(--amber);
+      outline: none;
+    }
+
+    .nav-link.active {
+      background-color: var(--amber);
+      color: var(--ink);
+      border-color: var(--ink-deep);
+    }
+
+    .site-footer {
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border-top: var(--rule-thick) solid var(--amber);
+      padding: 3.5rem 0 2rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .footer-watermark {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 16vw, 13rem);
+      line-height: 0.85;
+      color: var(--amber);
+      opacity: 0.1;
+      text-transform: uppercase;
+      user-select: none;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--ink);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-nav a {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+    }
+
+    .footer-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--amber-pale);
+    }
+
+    /* ==========================================================================
+       6. CSS-ONLY MOTION
+       ========================================================================== */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes wipeFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes drawRoute {
+      from {
+        stroke-dashoffset: 1600;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .anim-slide-up {
+      animation: slideUpFade 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .anim-delay-1 { animation-delay: 0.08s; }
+    .anim-delay-2 { animation-delay: 0.18s; }
+    .anim-delay-3 { animation-delay: 0.28s; }
+
+    .anim-wipe {
+      animation: wipeFromLeft 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .route-draw {
+      stroke-dasharray: 1600;
+      stroke-dashoffset: 0;
+      animation: drawRoute 1.4s ease-out both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-slide-up,
+      .anim-wipe,
+      .route-draw {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+      * {
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    /* ==========================================================================
+       7. PAGE 1: DASHBOARD (index.html)
+       ========================================================================== */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 737px;
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .hero-left {
+      background-color: var(--amber);
+      color: var(--ink);
+      padding: 4rem 2.5rem 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Grid-breaking headline bleeding into the right ink half */
+    .hero-bleed-title {
+      width: 118%;
+      position: relative;
+      z-index: 5;
+      color: var(--ink);
+      text-shadow: 4px 4px 0 var(--amber-pale);
+    }
+
+    .hero-right {
+      background-color: var(--ink);
+      color: var(--amber);
+      padding: 4rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.2' fill='%23FFA649' fill-opacity='0.05'/%3E%3C/svg%3E");
+    }
+
+    .platform-sign-panel {
+      width: 100%;
+      max-width: 28rem;
+      background-color: var(--ink-deep);
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-amber);
+      padding: 2rem;
+    }
+
+    .route-preview-band {
+      padding: 3.5rem 0;
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .route-preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .route-preview-track {
+      position: relative;
+      padding: 2rem 0;
+    }
+
+    .route-preview-svg {
+      width: 100%;
+      height: 90px;
+      display: block;
+    }
+
+    .route-preview-nodes {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .preview-stop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.5rem;
+    }
+
+    .preview-stop-terminal .badge-square {
+      min-width: 3.5rem;
+      height: 3.5rem;
+      font-size: 1rem;
+      box-shadow: 4px 4px 0 var(--ink-deep);
+    }
+
+    .preview-stop-name {
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Quick-Link Asymmetric Grid */
+    .quick-links-section {
+      padding: 4.5rem 0;
+    }
+
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    .ql-card {
+      background-color: var(--ink-deep);
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-amber);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 15rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ql-card:hover {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 var(--amber);
+    }
+
+    .ql-card-1 { grid-column: span 7; min-height: 18rem; }
+    .ql-card-2 { grid-column: span 5; min-height: 18rem; }
+    .ql-card-3 { grid-column: span 4; }
+    .ql-card-4 { grid-column: span 8; }
+
+    .ql-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .ql-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 2rem;
+    }
+
+    .ql-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    /* Service Status Ticker */
+    .ticker-band {
+      padding: 2rem 0;
+    }
+
+    .ticker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .ticker-cell {
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+      padding: 1.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       8. PAGE 2: BOOKING (booking.html)
+       ========================================================================== */
+    .booking-section {
+      padding: 4rem 0 5rem;
+    }
+
+    .booking-left {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1.5rem;
+    }
+
+    .booking-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .booking-right {
+      grid-column: span 7;
+    }
+
+    .ticket-panel {
+      background-color: var(--amber);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink-deep);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-amber);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      overflow: hidden;
+    }
+
+    .ticket-form-side {
+      padding: 2rem;
+    }
+
+    .ticket-summary-side {
+      padding: 2rem;
+      background-color: var(--amber-pale);
+      border-left: 4px dashed var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .fare-box {
+      border-top: var(--border-thick) solid var(--ink);
+      border-bottom: var(--border-thick) solid var(--ink);
+      padding: 1.25rem 0;
+    }
+
+    .fare-amount {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      line-height: 0.9;
+      color: var(--ink);
+    }
+
+    .boarding-pass {
+      margin-top: 2rem;
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-amber);
+      padding: 2rem;
+    }
+
+    .boarding-pass-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+      padding: 1.25rem 0;
+      border-top: 2px dashed var(--amber);
+      border-bottom: 2px dashed var(--amber);
+    }
+
+    /* ==========================================================================
+       9. PAGE 3: TERMINALS & STATIONS (terminals.html)
+       ========================================================================== */
+    .terminals-hero {
+      padding: 3.5rem 0 2.5rem;
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+      overflow: hidden;
+    }
+
+    .terminals-hero-title {
+      width: 106%;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-bar-wrap {
+      max-width: 30rem;
+      margin-top: 1rem;
+    }
+
+    .route-diagram-section {
+      padding: 4rem 0;
+      border-bottom: var(--rule-thick) solid var(--amber);
+    }
+
+    .diagram-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Desktop 3-row Snaking Metro Diagram */
+    .metro-map-desktop {
+      position: relative;
+      padding: 2rem 0;
+    }
+
+    .metro-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 0.5rem;
+      padding: 3.25rem 0;
+      align-items: center;
+    }
+
+    .metro-row-line {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      top: 50%;
+      height: 8px;
+      background-color: var(--amber);
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+
+    /* 45-degree bend connectors between rows */
+    .metro-bend-right {
+      position: relative;
+      height: 56px;
+      margin: -24px 0;
+    }
+
+    .metro-bend-left {
+      position: relative;
+      height: 56px;
+      margin: -24px 0;
+    }
+
+    .station {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .station:hover,
+    .station:focus-visible {
+      transform: scale(1.15);
+      z-index: 10;
+      outline: none;
+    }
+
+    .station-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: var(--radius);
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border: 3px solid var(--amber);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .station:hover .station-code,
+    .station:focus-visible .station-code {
+      background-color: var(--amber);
+      color: var(--ink);
+      border-color: var(--ink-deep);
+    }
+
+    .station-terminal .station-code {
+      width: 4.1rem;
+      height: 4.1rem;
+      background-color: var(--amber);
+      color: var(--ink);
+      border: 3px solid var(--ink-deep);
+      box-shadow: 5px 5px 0 var(--amber-pale);
+      font-size: 0.92rem;
+    }
+
+    .station-terminal:hover .station-code,
+    .station-terminal:focus-visible .station-code {
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .station-name {
+      position: absolute;
+      width: 7.5rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      color: var(--amber-pale);
+    }
+
+    .station-above .station-name {
+      bottom: 100%;
+      margin-bottom: 0.55rem;
+    }
+
+    .station-below .station-name {
+      top: 100%;
+      margin-top: 0.55rem;
+    }
+
+    .terminal-flag {
+      position: absolute;
+      bottom: calc(100% + 2.1rem);
+      background-color: var(--amber);
+      color: var(--ink);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 0.18rem 0.45rem;
+      border-radius: 4px;
+      border: 2px solid var(--ink-deep);
+    }
+
+    /* Terminal Cards Section */
+    .terminal-cards-section {
+      padding: 4.5rem 0;
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .terminal-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .terminal-card-offset {
+      margin-top: 3rem;
+    }
+
+    .facility-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.25rem 0;
+    }
+
+    /* Service Info & Travel Tips */
+    .service-info-section {
+      padding: 4rem 0;
+      border-bottom: var(--rule-thick) solid var(--amber);
+    }
+
+    .service-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .tips-section {
+      padding: 4rem 0;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .tip-card {
+      border-top: var(--rule-thick) solid var(--ink);
+      padding-top: 1.25rem;
+    }
+
+    /* ==========================================================================
+       10. PAGE 4: LOST & FOUND (lost-found.html)
+       ========================================================================== */
+    .lf-hero {
+      padding: 4rem 0;
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .lf-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+
+    .lf-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+    }
+
+    .lf-form-section {
+      padding: 4.5rem 0;
+    }
+
+    .lf-found-section {
+      padding: 4.5rem 0;
+      border-top: var(--rule-thick) solid var(--ink-deep);
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .found-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin-top: 2rem;
+      align-items: start;
+    }
+
+    .found-card-stagger {
+      margin-top: 2.25rem;
+    }
+
+    .found-thumb {
+      width: 100%;
+      height: 11rem;
+      background-color: var(--ink);
+      border: var(--border-thick) solid var(--ink-deep);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .lf-closing {
+      padding: 3.5rem 0;
+    }
+
+    /* ==========================================================================
+       11. PAGE 5: COMPLAINTS (complaints.html)
+       ========================================================================== */
+    .complaints-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 839px;
+    }
+
+    .complaints-left {
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .complaints-right {
+      background-color: var(--amber);
+      color: var(--ink);
+      padding: 4rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .contact-blocks {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .contact-rect {
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      background-color: var(--ink-deep);
+    }
+
+    .thank-you-box {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+      box-shadow: var(--shadow-ink);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-split,
+      .complaints-split,
+      .ticket-panel,
+      .terminal-cards-grid,
+      .service-info-grid,
+      .found-grid,
+      .lf-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-bleed-title {
+        width: 100%;
+      }
+
+      .booking-left,
+      .booking-right {
+        grid-column: span 12;
+      }
+
+      .ticket-summary-side {
+        border-left: none;
+        border-top: 4px dashed var(--ink);
+      }
+
+      .ql-card-1,
+      .ql-card-2,
+      .ql-card-3,
+      .ql-card-4 {
+        grid-column: span 12;
+        min-height: 13rem;
+      }
+
+      .ticker-grid,
+      .tips-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .terminal-card-offset,
+      .found-card-stagger {
+        margin-top: 0;
+      }
+
+      .complaints-right {
+        border-left: none;
+        border-top: var(--rule-thick) solid var(--ink-deep);
+      }
+
+      /* Mobile Vertical Metro Route Diagram */
+      .metro-row {
+        grid-template-columns: 1fr;
+        padding: 0 0 0 2.5rem;
+        gap: 1.5rem;
+      }
+
+      .metro-row-line {
+        left: 1.5rem;
+        right: auto;
+        top: 0;
+        bottom: 0;
+        width: 8px;
+        height: 100%;
+        transform: none;
+      }
+
+      .metro-bend-right,
+      .metro-bend-left {
+        display: none;
+      }
+
+      .station {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 1rem;
+      }
+
+      .station-above .station-name,
+      .station-below .station-name {
+        position: static;
+        width: auto;
+        margin: 0;
+        text-align: left;
+      }
+
+      .terminal-flag {
+        position: static;
+        margin-left: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .main-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-link {
+        width: 100%;
+        text-align: left;
+      }
+
+      .route-preview-nodes {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+      }
+
+      .ticker-grid,
+      .tips-grid,
+      .toggle-grid,
+      .boarding-pass-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-left,
+      .hero-right,
+      .complaints-left,
+      .complaints-right {
+        padding: 2.5rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       SHARED HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark" aria-label="NextStop Metro Home">
+        <span class="brand-badge" aria-hidden="true">NS</span>
+        <span class="brand-text">NEXTSTOP</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active" aria-current="page">Dashboard</a>
+        <a href="booking.html" class="nav-link">Booking</a>
+        <a href="terminals.html" class="nav-link">Terminals</a>
+        <a href="lost-found.html" class="nav-link">Lost &amp; Found</a>
+        <a href="complaints.html" class="nav-link">Complaints</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 1: HERO SPLIT 50/50
+         ====================================================================== -->
+    <section class="hero-split" aria-label="Plan your journey">
+      <div class="hero-left">
+        <span class="editorial-sub anim-slide-up">welcome aboard</span>
+        <h1 class="display-title hero-bleed-title anim-slide-up anim-delay-1">
+          WHERE WOULD YOU LIKE TO GO?
+        </h1>
+      </div>
+
+      <div class="hero-right">
+        <div class="platform-sign-panel anim-wipe">
+          <p class="label-small" style="margin-bottom: 1.25rem;">Platform Departure Planner</p>
+
+          <form action="booking.html" method="get">
+            <div class="field-group">
+              <label for="heroFrom" class="field-label field-label-light">From Station</label>
+              <select id="heroFrom" name="from" class="input-control">
+                <option value>FROM • Select station</option>
+                <option value="Saddar">Saddar</option>
+                <option value="Marrir">Marrir</option>
+                <option value="Liaquat Bagh">Liaquat Bagh</option>
+                <option value="Committee Chowk">Committee Chowk</option>
+                <option value="Faizabad">Faizabad</option>
+                <option value="Pak Secretariat">Pak Secretariat</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="heroTo" class="field-label field-label-light">To Station</label>
+              <select id="heroTo" name="to" class="input-control">
+                <option value>TO • Select station</option>
+                <option value="Saddar">Saddar</option>
+                <option value="Marrir">Marrir</option>
+                <option value="Liaquat Bagh">Liaquat Bagh</option>
+                <option value="Committee Chowk">Committee Chowk</option>
+                <option value="Faizabad">Faizabad</option>
+                <option value="Pak Secretariat">Pak Secretariat</option>
+              </select>
+            </div>
+
+            <a href="booking.html" class="btn btn-on-ink" style="width: 100%; margin-top: 0.5rem;">
+              <span>BOOK TICKET</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: ROUTE PREVIEW BAND
+         ====================================================================== -->
+    <section class="surface-amber route-preview-band" aria-label="Sample route preview">
+      <div class="container">
+        <div class="route-preview-header">
+          <h2 class="display-heading">MAIN CORRIDOR PREVIEW</h2>
+          <span class="editorial-sub">sample route preview</span>
+        </div>
+
+        <div class="route-preview-track">
+          <svg class="route-preview-svg" viewBox="0 0 1200 90" fill="none" aria-hidden="true">
+            <polyline class="route-draw" points="40,45 240,45 280,20 520,20 560,70 860,70 900,45 1160,45" stroke="#283845" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"></polyline>
+          </svg>
+
+          <div class="route-preview-nodes">
+            <div class="preview-stop preview-stop-terminal">
+              <span class="badge-square badge-ink">NS-01</span>
+              <span class="preview-stop-name">Saddar</span>
+            </div>
+            <div class="preview-stop">
+              <span class="badge-square badge-ink">NS-02</span>
+              <span class="preview-stop-name">Marrir</span>
+            </div>
+            <div class="preview-stop">
+              <span class="badge-square badge-ink">NS-03</span>
+              <span class="preview-stop-name">Liaquat Bagh</span>
+            </div>
+            <div class="preview-stop">
+              <span class="badge-square badge-ink">NS-04</span>
+              <span class="preview-stop-name">Committee Chowk</span>
+            </div>
+            <div class="preview-stop">
+              <span class="badge-square badge-ink">NS-06</span>
+              <span class="preview-stop-name">Faizabad</span>
+            </div>
+            <div class="preview-stop preview-stop-terminal">
+              <span class="badge-square badge-ink">NS-24</span>
+              <span class="preview-stop-name">Pak Secretariat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: QUICK-LINK ASYMMETRIC GRID
+         ====================================================================== -->
+    <section class="surface-ink quick-links-section" aria-label="Quick services">
+      <div class="container">
+        <div class="asymmetric-grid">
+          <a href="booking.html" class="ql-card ql-card-1">
+            <div class="ql-top">
+              <span class="display-numeral">01</span>
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFA649" stroke-width="2.2" aria-hidden="true">
+                <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+                <line x1="15" y1="6" x2="15" y2="18" stroke-dasharray="2 2"></line>
+                <line x1="7" y1="10" x2="11" y2="10"></line>
+              </svg>
+            </div>
+            <div class="ql-bottom">
+              <div>
+                <p class="label-small" style="margin-bottom: 0.35rem;">Instant Demo Pass</p>
+                <h2 class="ql-title">BOOK A TICKET</h2>
+              </div>
+              <span class="display-numeral" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a href="terminals.html" class="ql-card ql-card-2">
+            <div class="ql-top">
+              <span class="display-numeral">02</span>
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFA649" stroke-width="2.2" aria-hidden="true">
+                <polyline points="3,17 9,17 13,7 21,7"></polyline>
+                <circle cx="5" cy="17" r="2"></circle>
+                <circle cx="19" cy="7" r="2"></circle>
+              </svg>
+            </div>
+            <div class="ql-bottom">
+              <div>
+                <p class="label-small" style="margin-bottom: 0.35rem;">24-Station Line</p>
+                <h2 class="ql-title">VIEW TERMINALS</h2>
+              </div>
+              <span class="display-numeral" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a href="lost-found.html" class="ql-card ql-card-3">
+            <div class="ql-top">
+              <span class="display-numeral">03</span>
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFA649" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+              </svg>
+            </div>
+            <div class="ql-bottom">
+              <div>
+                <p class="label-small" style="margin-bottom: 0.35rem;">Station Desk</p>
+                <h2 class="ql-title">LOST &amp; FOUND</h2>
+              </div>
+              <span class="display-numeral" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a href="complaints.html" class="ql-card ql-card-4">
+            <div class="ql-top">
+              <span class="display-numeral">04</span>
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFA649" stroke-width="2.2" aria-hidden="true">
+                <path d="M4 5h16v11H8l-4 4V5z"></path>
+                <line x1="8" y1="10" x2="16" y2="10"></line>
+              </svg>
+            </div>
+            <div class="ql-bottom">
+              <div>
+                <p class="label-small" style="margin-bottom: 0.35rem;">Passenger Voice</p>
+                <h2 class="ql-title">COMPLAINTS</h2>
+              </div>
+              <span class="display-numeral" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: SERVICE STATUS TICKER
+         ====================================================================== -->
+    <section class="surface-amber rule-top-ink ticker-band" aria-label="Service status">
+      <div class="container">
+        <div class="ticker-grid">
+          <div class="ticker-cell">LINE STATUS: Running normally</div>
+          <div class="ticker-cell">HOURS: 6:00 AM - 10:00 PM (sample)</div>
+          <div class="ticker-cell">NEXT TRAIN: 4 MIN (sample)</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-watermark" aria-hidden="true">NEXTSTOP</div>
+      <div class="footer-bar">
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="index.html">Dashboard</a>
+          <a href="booking.html">Booking</a>
+          <a href="terminals.html">Terminals</a>
+          <a href="lost-found.html">Lost &amp; Found</a>
+          <a href="complaints.html">Complaints</a>
+        </nav>
+        <p class="footer-disclaimer">Front-end demo project. Not a real transport service.</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

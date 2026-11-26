@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextStop — Terminals &amp; Stations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lora:ital@1&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS
+       ========================================================================== */
+    :root {
+      --ink: #283845;        /* dominant dark background, text on amber */
+      --ink-deep: #1B2731;   /* footer, inset panels, borders on ink */
+      --amber: #FFA649;      /* dominant bright surface, text on ink, accents */
+      --amber-pale: #FFD6A8; /* inputs, card fills on amber sections */
+
+      --font-display: 'Chorus', 'Anton', sans-serif;
+      --font-accent: 'Lora', serif;
+      --font-body: 'Montserrat', sans-serif;
+
+      --radius: 6px;
+      --border-thick: 3px;
+      --rule-thick: 4px;
+      --shadow-ink: 6px 6px 0 var(--ink-deep);
+      --shadow-amber: 6px 6px 0 var(--amber);
+      --max-width: 1280px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--amber);
+      background-color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       3. TYPOGRAPHY & SURFACES
+       ========================================================================== */
+    .display-title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      font-size: clamp(4rem, 12vw, 11rem);
+      font-weight: 400;
+    }
+
+    .display-heading {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.015em;
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      font-weight: 400;
+    }
+
+    .display-numeral {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.85;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      font-weight: 400;
+    }
+
+    .editorial-sub {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .label-small {
+      font-family: var(--font-body);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+    }
+
+    .surface-ink {
+      background-color: var(--ink);
+      color: var(--amber);
+      background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.2' fill='%23FFA649' fill-opacity='0.05'/%3E%3C/svg%3E");
+    }
+
+    .surface-amber {
+      background-color: var(--amber);
+      color: var(--ink);
+    }
+
+    .rule-top-ink {
+      border-top: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .rule-top-amber {
+      border-top: var(--rule-thick) solid var(--amber);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* ==========================================================================
+       4. SHARED COMPONENTS (BUTTONS, BADGES, CARDS, INPUTS)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: var(--border-thick) solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-on-ink {
+      background-color: var(--amber);
+      color: var(--ink);
+      border-color: var(--ink-deep);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .btn-on-ink:hover,
+    .btn-on-ink:focus-visible {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 var(--ink-deep);
+    }
+
+    .btn-on-amber {
+      background-color: var(--ink);
+      color: var(--amber);
+      border-color: var(--ink-deep);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .btn-on-amber:hover,
+    .btn-on-amber:focus-visible {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 var(--ink-deep);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .badge-square {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.75rem;
+      height: 2.75rem;
+      padding: 0 0.5rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .badge-ink {
+      background-color: var(--ink);
+      color: var(--amber);
+      border: var(--border-thick) solid var(--ink-deep);
+    }
+
+    .badge-amber {
+      background-color: var(--amber);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink-deep);
+    }
+
+    .card-on-amber {
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-ink);
+      padding: 1.75rem;
+    }
+
+    .card-on-ink {
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-amber);
+      padding: 1.75rem;
+    }
+
+    .tag-box {
+      display: inline-block;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tag-on-ink {
+      border: var(--border-thick) solid var(--amber);
+      color: var(--amber);
+      background-color: var(--ink-deep);
+    }
+
+    .tag-on-amber {
+      border: var(--border-thick) solid var(--ink);
+      color: var(--ink);
+      background-color: var(--amber-pale);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      color: var(--ink);
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .input-control::placeholder {
+      color: var(--ink);
+      opacity: 0.65;
+    }
+
+    .input-control:focus {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       5. SHARED HEADER & FOOTER
+       ========================================================================== */
+    .site-header {
+      background-color: var(--ink);
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 0.9rem 1.5rem;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 2.25rem;
+      height: 2.25rem;
+      background-color: var(--amber);
+      color: var(--ink);
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      border: 2px solid var(--ink-deep);
+    }
+
+    .brand-text {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      border: 2px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      border-color: var(--amber);
+      outline: none;
+    }
+
+    .nav-link.active {
+      background-color: var(--amber);
+      color: var(--ink);
+      border-color: var(--ink-deep);
+    }
+
+    .site-footer {
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border-top: var(--rule-thick) solid var(--amber);
+      padding: 3.5rem 0 2rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .footer-watermark {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 16vw, 13rem);
+      line-height: 0.85;
+      color: var(--amber);
+      opacity: 0.1;
+      text-transform: uppercase;
+      user-select: none;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--ink);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-nav a {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+    }
+
+    .footer-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--amber-pale);
+    }
+
+    /* ==========================================================================
+       6. CSS-ONLY MOTION
+       ========================================================================== */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes drawRoute {
+      from {
+        stroke-dashoffset: 1600;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .anim-slide-up {
+      animation: slideUpFade 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .anim-delay-1 { animation-delay: 0.08s; }
+
+    .route-draw {
+      stroke-dasharray: 1600;
+      stroke-dashoffset: 0;
+      animation: drawRoute 1.5s ease-out both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-slide-up,
+      .route-draw {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+      * {
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    /* ==========================================================================
+       7. PAGE 3: TERMINALS & STATIONS (terminals.html)
+       ========================================================================== */
+    .terminals-hero {
+      padding: 3.5rem 0 2.5rem;
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+      overflow: hidden;
+    }
+
+    /* Grid-breaking full-bleed headline */
+    .terminals-hero-title {
+      width: 106%;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-bar-wrap {
+      max-width: 28rem;
+      margin-top: 1.25rem;
+    }
+
+    .route-diagram-section {
+      padding: 4.5rem 0;
+      border-bottom: var(--rule-thick) solid var(--amber);
+    }
+
+    .diagram-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .metro-map-wrap {
+      position: relative;
+      padding: 1.5rem 0;
+    }
+
+    .metro-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 0.5rem;
+      padding: 4rem 0;
+      align-items: center;
+    }
+
+    /* Reverse visual order on desktop Row 2 so line snakes right-to-left */
+    @media (min-width: 961px) {
+      .metro-row-reverse .station:nth-child(2) { order: 8; }
+      .metro-row-reverse .station:nth-child(3) { order: 7; }
+      .metro-row-reverse .station:nth-child(4) { order: 6; }
+      .metro-row-reverse .station:nth-child(5) { order: 5; }
+      .metro-row-reverse .station:nth-child(6) { order: 4; }
+      .metro-row-reverse .station:nth-child(7) { order: 3; }
+      .metro-row-reverse .station:nth-child(8) { order: 2; }
+      .metro-row-reverse .station:nth-child(9) { order: 1; }
+    }
+
+    .metro-row-line {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      top: 50%;
+      height: 8px;
+      background-color: var(--amber);
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+
+    /* 45-degree SVG bends connecting rows */
+    .metro-bend {
+      width: 100%;
+      height: 72px;
+      margin: -48px 0;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .station {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .station:hover,
+    .station:focus-visible {
+      transform: scale(1.15);
+      z-index: 10;
+      outline: none;
+    }
+
+    .station-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.15rem;
+      height: 3.15rem;
+      border-radius: var(--radius);
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border: 3px solid var(--amber);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .station:hover .station-code,
+    .station:focus-visible .station-code {
+      background-color: var(--amber);
+      color: var(--ink);
+      border-color: var(--ink-deep);
+    }
+
+    .station-terminal .station-code {
+      width: 4.25rem;
+      height: 4.25rem;
+      background-color: var(--amber);
+      color: var(--ink);
+      border: 3px solid var(--ink-deep);
+      box-shadow: 5px 5px 0 var(--amber-pale);
+      font-size: 0.95rem;
+    }
+
+    .station-terminal:hover .station-code,
+    .station-terminal:focus-visible .station-code {
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .station-name {
+      position: absolute;
+      width: 7.5rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      color: var(--amber-pale);
+    }
+
+    .station-above .station-name {
+      bottom: 100%;
+      margin-bottom: 0.6rem;
+    }
+
+    .station-below .station-name {
+      top: 100%;
+      margin-top: 0.6rem;
+    }
+
+    .terminal-flag {
+      position: absolute;
+      bottom: calc(100% + 2.35rem);
+      background-color: var(--amber);
+      color: var(--ink);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      border: 2px solid var(--ink-deep);
+    }
+
+    /* Terminal Cards Section */
+    .terminal-cards-section {
+      padding: 4.5rem 0;
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .terminal-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      align-items: start;
+      margin-top: 2rem;
+    }
+
+    .terminal-card-offset {
+      margin-top: 3rem;
+    }
+
+    .facility-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.25rem 0;
+    }
+
+    /* Service Info & Travel Tips */
+    .service-info-section {
+      padding: 4rem 0;
+      border-bottom: var(--rule-thick) solid var(--amber);
+    }
+
+    .service-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .tips-section {
+      padding: 4.5rem 0;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .tip-card {
+      border-top: var(--rule-thick) solid var(--ink);
+      padding-top: 1.25rem;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .terminals-hero-title {
+        width: 100%;
+      }
+
+      .terminal-cards-grid,
+      .service-info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .terminal-card-offset {
+        margin-top: 0;
+      }
+
+      .tips-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      /* Mobile Vertical Line with Stacked Stations */
+      .metro-row {
+        grid-template-columns: 1fr;
+        padding: 1rem 0 1rem 3rem;
+        gap: 1.5rem;
+      }
+
+      .metro-row-line {
+        left: 1.4rem;
+        right: auto;
+        top: 0;
+        bottom: 0;
+        width: 8px;
+        height: 100%;
+        transform: none;
+      }
+
+      .metro-bend {
+        display: none;
+      }
+
+      .station {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 1rem;
+      }
+
+      .station-above .station-name,
+      .station-below .station-name {
+        position: static;
+        width: auto;
+        margin: 0;
+        text-align: left;
+      }
+
+      .terminal-flag {
+        position: static;
+        margin-left: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .main-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-link {
+        width: 100%;
+        text-align: left;
+      }
+
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="surface-ink">
+
+  <!-- ========================================================================
+       SHARED HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark" aria-label="NextStop Metro Home">
+        <span class="brand-badge" aria-hidden="true">NS</span>
+        <span class="brand-text">NEXTSTOP</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Dashboard</a>
+        <a href="booking.html" class="nav-link">Booking</a>
+        <a href="terminals.html" class="nav-link active" aria-current="page">Terminals</a>
+        <a href="lost-found.html" class="nav-link">Lost &amp; Found</a>
+        <a href="complaints.html" class="nav-link">Complaints</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 1: TITLE BAND (AMBER)
+         ====================================================================== -->
+    <section class="surface-amber terminals-hero" aria-label="Terminals and stations header">
+      <div class="container">
+        <span class="editorial-sub anim-slide-up">sample metro route • 24 stations</span>
+        <h1 class="display-title terminals-hero-title anim-slide-up anim-delay-1">
+          TERMINALS &amp; STATIONS
+        </h1>
+
+        <div class="search-bar-wrap">
+          <label for="stationSearch" class="field-label">Search Corridor Stations</label>
+          <input type="search" id="stationSearch" name="stationSearch" class="input-control" placeholder="FIND A STATION">
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: ROUTE DIAGRAM (FULL-WIDTH INK, TOKYO-METRO STYLE)
+         ====================================================================== -->
+    <section class="surface-ink route-diagram-section" aria-label="24-station metro route diagram">
+      <div class="container">
+        <div class="diagram-header">
+          <div>
+            <p class="label-small">Corridor Map • NS-01 to NS-24</p>
+            <h2 class="display-heading">NORTH–SOUTH LINE</h2>
+          </div>
+          <span class="editorial-sub">Illustrative layout. Replace with verified station sequence.</span>
+        </div>
+
+        <div class="metro-map-wrap">
+          <!-- ROW 1: NS-01 to NS-08 (Left to Right) -->
+          <div class="metro-row">
+            <div class="metro-row-line" aria-hidden="true"></div>
+
+            <div class="station station-above station-terminal" data-name="Saddar" tabindex="0">
+              <span class="terminal-flag">TERMINAL</span>
+              <span class="station-name">Saddar</span>
+              <span class="station-code">NS-01</span>
+            </div>
+
+            <div class="station station-below" data-name="Marrir" tabindex="0">
+              <span class="station-code">NS-02</span>
+              <span class="station-name">Marrir</span>
+            </div>
+
+            <div class="station station-above" data-name="Liaquat Bagh" tabindex="0">
+              <span class="station-name">Liaquat Bagh</span>
+              <span class="station-code">NS-03</span>
+            </div>
+
+            <div class="station station-below" data-name="Committee Chowk" tabindex="0">
+              <span class="station-code">NS-04</span>
+              <span class="station-name">Committee Chowk</span>
+            </div>
+
+            <div class="station station-above" data-name="6th Road" tabindex="0">
+              <span class="station-name">6th Road</span>
+              <span class="station-code">NS-05</span>
+            </div>
+
+            <div class="station station-below" data-name="Faizabad" tabindex="0">
+              <span class="station-code">NS-06</span>
+              <span class="station-name">Faizabad</span>
+            </div>
+
+            <div class="station station-above" data-name="I-8" tabindex="0">
+              <span class="station-name">I-8</span>
+              <span class="station-code">NS-07</span>
+            </div>
+
+            <div class="station station-below" data-name="Station 08" tabindex="0">
+              <span class="station-code">NS-08</span>
+              <span class="station-name">Station 08</span>
+            </div>
+          </div>
+
+          <!-- 45-DEGREE BEND: RIGHT SIDE (Row 1 -> Row 2) -->
+          <svg class="metro-bend" viewBox="0 0 1200 72" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <polyline class="route-draw" points="1125,0 1165,36 1125,72" stroke="#FFA649" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+
+          <!-- ROW 2: NS-09 to NS-16 (Snakes Right to Left on desktop) -->
+          <div class="metro-row metro-row-reverse">
+            <div class="metro-row-line" aria-hidden="true"></div>
+
+            <div class="station station-above" data-name="Station 09" tabindex="0">
+              <span class="station-name">Station 09</span>
+              <span class="station-code">NS-09</span>
+            </div>
+
+            <div class="station station-below" data-name="Station 10" tabindex="0">
+              <span class="station-code">NS-10</span>
+              <span class="station-name">Station 10</span>
+            </div>
+
+            <div class="station station-above" data-name="Station 11" tabindex="0">
+              <span class="station-name">Station 11</span>
+              <span class="station-code">NS-11</span>
+            </div>
+
+            <div class="station station-below" data-name="Station 12" tabindex="0">
+              <span class="station-code">NS-12</span>
+              <span class="station-name">Station 12</span>
+            </div>
+
+            <div class="station station-above" data-name="Station 13" tabindex="0">
+              <span class="station-name">Station 13</span>
+              <span class="station-code">NS-13</span>
+            </div>
+
+            <div class="station station-below" data-name="Station 14" tabindex="0">
+              <span class="station-code">NS-14</span>
+              <span class="station-name">Station 14</span>
+            </div>
+
+            <div class="station station-above" data-name="Station 15" tabindex="0">
+              <span class="station-name">Station 15</span>
+              <span class="station-code">NS-15</span>
+            </div>
+
+            <div class="station station-below" data-name="Station 16" tabindex="0">
+              <span class="station-code">NS-16</span>
+              <span class="station-name">Station 16</span>
+            </div>
+          </div>
+
+          <!-- 45-DEGREE BEND: LEFT SIDE (Row 2 -> Row 3) -->
+          <svg class="metro-bend" viewBox="0 0 1200 72" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <polyline class="route-draw" points="75,0 35,36 75,72" stroke="#FFA649" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+
+          <!-- ROW 3: NS-17 to NS-24 (Left to Right) -->
+          <div class="metro-row">
+            <div class="metro-row-line" aria-hidden="true"></div>
+
+            <div class="station station-above" data-name="Station 17" tabindex="0">
+              <span class="station-name">Station 17</span>
+              <span class="station-code">NS-17</span>
+            </div>
+
+            <div class="station station-below" data-name="Station 18" tabindex="0">
+              <span class="station-code">NS-18</span>
+              <span class="station-name">Station 18</span>
+            </div>
+
+            <div class="station station-above" data-name="Station 19" tabindex="0">
+              <span class="station-name">Station 19</span>
+              <span class="station-code">NS-19</span>
+            </div>
+
+            <div class="station station-below" data-name="Station 20" tabindex="0">
+              <span class="station-code">NS-20</span>
+              <span class="station-name">Station 20</span>
+            </div>
+
+            <div class="station station-above" data-name="Station 21" tabindex="0">
+              <span class="station-name">Station 21</span>
+              <span class="station-code">NS-21</span>
+            </div>
+
+            <div class="station station-below" data-name="Station 22" tabindex="0">
+              <span class="station-code">NS-22</span>
+              <span class="station-name">Station 22</span>
+            </div>
+
+            <div class="station station-above" data-name="Station 23" tabindex="0">
+              <span class="station-name">Station 23</span>
+              <span class="station-code">NS-23</span>
+            </div>
+
+            <div class="station station-below station-terminal" data-name="Pak Secretariat" tabindex="0">
+              <span class="terminal-flag">TERMINAL</span>
+              <span class="station-code">NS-24</span>
+              <span class="station-name">Pak Secretariat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: TERMINAL CARDS (AMBER, VERTICALLY OFFSET)
+         ====================================================================== -->
+    <section class="surface-amber terminal-cards-section" aria-label="Major terminals">
+      <div class="container">
+        <span class="editorial-sub">end-of-line hubs</span>
+        <h2 class="display-heading">TERMINAL STATIONS</h2>
+
+        <div class="terminal-cards-grid">
+          <article class="card-on-amber">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem;">
+              <span class="badge-square badge-ink">NS-01</span>
+              <span class="tag-box tag-on-amber">OPEN (SAMPLE)</span>
+            </div>
+            <h3 class="display-heading" style="font-size: clamp(2rem, 4vw, 3.25rem);">SADDAR TERMINAL</h3>
+            <p style="font-weight: 600; margin-top: 0.75rem;">
+              Mall Road South Hub, Platform Sector A (sample address placeholder).
+            </p>
+            <div class="facility-tags">
+              <span class="tag-box tag-on-amber">Ticket counter</span>
+              <span class="tag-box tag-on-amber">Waiting area</span>
+              <span class="tag-box tag-on-amber">Accessibility</span>
+              <span class="tag-box tag-on-amber">Parking</span>
+            </div>
+          </article>
+
+          <article class="card-on-amber terminal-card-offset">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem;">
+              <span class="badge-square badge-ink">NS-24</span>
+              <span class="tag-box tag-on-amber">OPEN (SAMPLE)</span>
+            </div>
+            <h3 class="display-heading" style="font-size: clamp(2rem, 4vw, 3.25rem);">PAK SECRETARIAT TERMINAL</h3>
+            <p style="font-weight: 600; margin-top: 0.75rem;">
+              Constitution Avenue North Concourse, Gate 2 (sample address placeholder).
+            </p>
+            <div class="facility-tags">
+              <span class="tag-box tag-on-amber">Ticket counter</span>
+              <span class="tag-box tag-on-amber">Waiting area</span>
+              <span class="tag-box tag-on-amber">Accessibility</span>
+              <span class="tag-box tag-on-amber">Parking</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: SERVICE INFORMATION (INK)
+         ====================================================================== -->
+    <section class="surface-ink service-info-section" aria-label="Service information">
+      <div class="container">
+        <span class="editorial-sub">daily operations</span>
+        <h2 class="display-heading">SERVICE INFORMATION</h2>
+
+        <div class="service-info-grid">
+          <div class="card-on-ink">
+            <p class="label-small">Operating Hours</p>
+            <p class="display-heading" style="font-size: 2.25rem; margin: 0.75rem 0;">6:00 AM – 10:00 PM</p>
+            <p style="font-size: 0.85rem;">Daily sample schedule across all 24 corridor stations.</p>
+          </div>
+
+          <div class="card-on-ink">
+            <p class="label-small">Service Status</p>
+            <p class="display-heading" style="font-size: 2.25rem; margin: 0.75rem 0;">NORMAL SERVICE</p>
+            <p style="font-size: 0.85rem;">All platforms open. Sample status indicator only.</p>
+          </div>
+
+          <div class="card-on-ink">
+            <p class="label-small">Frequency</p>
+            <p class="display-heading" style="font-size: 2.25rem; margin: 0.75rem 0;">EVERY 4 – 6 MIN</p>
+            <p style="font-size: 0.85rem;">Peak headway sample interval between departures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: TRAVEL TIPS (AMBER, THICK RULES)
+         ====================================================================== -->
+    <section class="surface-amber tips-section" aria-label="Passenger travel tips">
+      <div class="container">
+        <span class="editorial-sub">platform etiquette</span>
+        <h2 class="display-heading">TRAVEL TIPS</h2>
+
+        <div class="tips-grid">
+          <div class="tip-card">
+            <span class="display-numeral">1</span>
+            <h3 class="label-small" style="margin: 0.75rem 0 0.4rem;">Arrive 10 Minutes Early</h3>
+            <p style="font-size: 0.9rem; font-weight: 600;">Allow extra time for ticket checks and platform escalators.</p>
+          </div>
+          <div class="tip-card">
+            <span class="display-numeral">2</span>
+            <h3 class="label-small" style="margin: 0.75rem 0 0.4rem;">Keep Your Ticket Handy</h3>
+            <p style="font-size: 0.9rem; font-weight: 600;">Passes are scanned at both entry and exit turnstiles.</p>
+          </div>
+          <div class="tip-card">
+            <span class="display-numeral">3</span>
+            <h3 class="label-small" style="margin: 0.75rem 0 0.4rem;">Priority Seating</h3>
+            <p style="font-size: 0.9rem; font-weight: 600;">Reserve amber-marked seats for seniors, families, and passengers needing assistance.</p>
+          </div>
+          <div class="tip-card">
+            <span class="display-numeral">4</span>
+            <h3 class="label-small" style="margin: 0.75rem 0 0.4rem;">Mind The Gap</h3>
+            <p style="font-size: 0.9rem; font-weight: 600;">Stand behind the yellow platform line until doors open fully.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-watermark" aria-hidden="true">NEXTSTOP</div>
+      <div class="footer-bar">
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="index.html">Dashboard</a>
+          <a href="booking.html">Booking</a>
+          <a href="terminals.html">Terminals</a>
+          <a href="lost-found.html">Lost &amp; Found</a>
+          <a href="complaints.html">Complaints</a>
+        </nav>
+        <p class="footer-disclaimer">Front-end demo project. Not a real transport service.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

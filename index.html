@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextStop — Metro Transit System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lora:ital@1&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #283845;
+      --ink-deep: #1B2731;
+      --amber: #FFA649;
+      --amber-pale: #FFD6A8;
+      --font-display: 'Anton', sans-serif;
+      --font-accent: 'Lora', serif;
+      --font-body: 'Montserrat', sans-serif;
+      --border-thick: 3px;
+      --shadow-ink: 6px 6px 0 var(--ink-deep);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      line-height: 1.5;
+      color: var(--amber);
+      background-color: var(--ink);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,166,73,0.05) 0 2px, transparent 2px 10px);
+      min-height: 100vh;
+      padding: clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .wrap { max-width: 1100px; margin: 0 auto; }
+
+    header { border-bottom: 4px solid var(--amber); padding-bottom: 1.5rem; margin-bottom: 2.5rem; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: .7rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      font-weight: 700;
+      background: var(--amber);
+      color: var(--ink);
+      padding: .35rem .7rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.8rem, 9vw, 6rem);
+      line-height: .92;
+      letter-spacing: .01em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    h1 em {
+      font-family: var(--font-accent);
+      font-style: italic;
+      text-transform: none;
+      color: var(--amber-pale);
+      letter-spacing: 0;
+    }
+
+    .lede {
+      margin-top: 1.25rem;
+      max-width: 46ch;
+      color: var(--amber-pale);
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    a.card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.5rem;
+      min-height: 190px;
+      padding: 1.4rem;
+      background: var(--amber);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink-deep);
+      text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    a.card:hover, a.card:focus-visible {
+      transform: translate(-3px, -3px);
+      box-shadow: var(--shadow-ink);
+      outline: none;
+    }
+
+    a.card .num {
+      font-family: var(--font-display);
+      font-size: .85rem;
+      letter-spacing: .1em;
+      opacity: .6;
+    }
+
+    a.card h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1;
+    }
+
+    a.card p { font-size: .85rem; margin-top: .5rem; max-width: 30ch; }
+
+    a.card .go {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      border-top: 2px solid var(--ink);
+      padding-top: .6rem;
+    }
+
+    a.card:nth-child(even) {
+      background: var(--ink-deep);
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+    a.card:nth-child(even) .go { border-top-color: var(--amber); }
+    a.card:nth-child(even):hover { box-shadow: 6px 6px 0 var(--amber); }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255,166,73,.35);
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1.5rem;
+      justify-content: space-between;
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--amber-pale);
+      opacity: .8;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">NextStop · Design System Preview</span>
+      <h1>Metro transit,<br><em>reimagined</em></h1>
+      <p class="lede">Five high-fidelity screens covering ticketing, stations, rider feedback, lost property and operations. Pick a screen to explore.</p>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="nextstop_booking/code.html">
+        <span class="num">01 / Tickets</span>
+        <div>
+          <h2>Book a Metro Ticket</h2>
+          <p>Route search, fare selection and a clean checkout flow.</p>
+        </div>
+        <span class="go">Open screen →</span>
+      </a>
+
+      <a class="card" href="nextstop_terminals/code.html">
+        <span class="num">02 / Stations</span>
+        <div>
+          <h2>Terminals &amp; Stations</h2>
+          <p>Station directory, facilities and line information.</p>
+        </div>
+        <span class="go">Open screen →</span>
+      </a>
+
+      <a class="card" href="nextstop_dashboard/code.html">
+        <span class="num">03 / Operations</span>
+        <div>
+          <h2>Metro Dashboard</h2>
+          <p>Live service overview, metrics and network status.</p>
+        </div>
+        <span class="go">Open screen →</span>
+      </a>
+
+      <a class="card" href="nextstop_complaints/code.html">
+        <span class="num">04 / Feedback</span>
+        <div>
+          <h2>Complaints &amp; Feedback</h2>
+          <p>Report an issue and track rider feedback.</p>
+        </div>
+        <span class="go">Open screen →</span>
+      </a>
+
+      <a class="card" href="nextstop_lost_found/code.html">
+        <span class="num">05 / Lost Property</span>
+        <div>
+          <h2>Lost &amp; Found</h2>
+          <p>Search found items and file a lost-property report.</p>
+        </div>
+        <span class="go">Open screen →</span>
+      </a>
+    </main>
+
+    <footer>
+      <span>NextStop Metro Transit</span>
+      <span>Static design preview · GitHub Pages</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextStop — Lost &amp; Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lora:ital@1&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM TOKENS
+       ========================================================================== */
+    :root {
+      --ink: #283845;        /* dominant dark background, text on amber */
+      --ink-deep: #1B2731;   /* footer, inset panels, borders on ink */
+      --amber: #FFA649;      /* dominant bright surface, text on ink, accents */
+      --amber-pale: #FFD6A8; /* inputs, card fills on amber sections */
+
+      --font-display: 'Chorus', 'Anton', sans-serif;
+      --font-accent: 'Lora', serif;
+      --font-body: 'Montserrat', sans-serif;
+
+      --radius: 6px;
+      --border-thick: 3px;
+      --rule-thick: 4px;
+      --shadow-ink: 6px 6px 0 var(--ink-deep);
+      --shadow-amber: 6px 6px 0 var(--amber);
+      --max-width: 1280px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--amber);
+      background-color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       3. TYPOGRAPHY & SURFACES
+       ========================================================================== */
+    .display-title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      font-size: clamp(4rem, 12vw, 11rem);
+      font-weight: 400;
+    }
+
+    .display-heading {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: -0.015em;
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      font-weight: 400;
+    }
+
+    .display-numeral {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.85;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      font-weight: 400;
+    }
+
+    .editorial-sub {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .label-small {
+      font-family: var(--font-body);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+    }
+
+    .surface-ink {
+      background-color: var(--ink);
+      color: var(--amber);
+      background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.2' fill='%23FFA649' fill-opacity='0.05'/%3E%3C/svg%3E");
+    }
+
+    .surface-amber {
+      background-color: var(--amber);
+      color: var(--ink);
+    }
+
+    .rule-top-ink {
+      border-top: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .rule-top-amber {
+      border-top: var(--rule-thick) solid var(--amber);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ==========================================================================
+       4. SHARED COMPONENTS (BUTTONS, BADGES, CARDS, INPUTS)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: var(--border-thick) solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-on-amber {
+      background-color: var(--ink);
+      color: var(--amber);
+      border-color: var(--ink-deep);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .btn-on-amber:hover,
+    .btn-on-amber:focus-visible {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 var(--ink-deep);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .badge-square {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.75rem;
+      height: 2.75rem;
+      padding: 0 0.5rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .badge-ink {
+      background-color: var(--ink);
+      color: var(--amber);
+      border: var(--border-thick) solid var(--ink-deep);
+    }
+
+    .card-on-amber {
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-ink);
+      padding: 1.75rem;
+    }
+
+    .card-on-ink {
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border: var(--border-thick) solid var(--amber);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-amber);
+      padding: 1.75rem;
+    }
+
+    .tag-box {
+      display: inline-block;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tag-ink-solid {
+      background-color: var(--ink);
+      color: var(--amber);
+      border: var(--border-thick) solid var(--ink-deep);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      color: var(--ink);
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .input-control::placeholder {
+      color: var(--ink);
+      opacity: 0.65;
+    }
+
+    .input-control:focus {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    textarea.input-control {
+      min-height: 7.5rem;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       5. SHARED HEADER & FOOTER
+       ========================================================================== */
+    .site-header {
+      background-color: var(--ink);
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 0.9rem 1.5rem;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 2.25rem;
+      height: 2.25rem;
+      background-color: var(--amber);
+      color: var(--ink);
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      border: 2px solid var(--ink-deep);
+    }
+
+    .brand-text {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      border: 2px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      border-color: var(--amber);
+      outline: none;
+    }
+
+    .nav-link.active {
+      background-color: var(--amber);
+      color: var(--ink);
+      border-color: var(--ink-deep);
+    }
+
+    .site-footer {
+      background-color: var(--ink-deep);
+      color: var(--amber);
+      border-top: var(--rule-thick) solid var(--amber);
+      padding: 3.5rem 0 2rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .footer-watermark {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 16vw, 13rem);
+      line-height: 0.85;
+      color: var(--amber);
+      opacity: 0.1;
+      text-transform: uppercase;
+      user-select: none;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--ink);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-nav a {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+    }
+
+    .footer-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--amber-pale);
+    }
+
+    /* ==========================================================================
+       6. CSS-ONLY MOTION
+       ========================================================================== */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .anim-slide-up {
+      animation: slideUpFade 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .anim-delay-1 { animation-delay: 0.08s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-slide-up {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    /* ==========================================================================
+       7. PAGE 4: LOST & FOUND (lost-found.html)
+       ========================================================================== */
+    .lf-hero {
+      padding: 4rem 0;
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .lf-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin: 2.25rem 0 1.75rem;
+    }
+
+    .lf-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      border: var(--border-thick) solid var(--ink);
+      border-radius: var(--radius);
+      background-color: var(--amber-pale);
+    }
+
+    .lf-form-section {
+      padding: 4.5rem 0;
+    }
+
+    .lf-form-card {
+      max-width: 48rem;
+      margin: 0 auto;
+      background-color: var(--amber);
+      color: var(--ink);
+      border: var(--border-thick) solid var(--ink-deep);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-amber);
+      padding: 2.25rem;
+    }
+
+    .lf-found-section {
+      padding: 4.5rem 0;
+      border-top: var(--rule-thick) solid var(--ink-deep);
+      border-bottom: var(--rule-thick) solid var(--ink-deep);
+    }
+
+    .found-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin-top: 2rem;
+      align-items: start;
+    }
+
+    /* Grid-breaking staggered middle card */
+    .found-card-stagger {
+      margin-top: 2.5rem;
+    }
+
+    .found-thumb {
+      width: 100%;
+      height: 11rem;
+      background-color: var(--ink);
+      border: var(--border-thick) solid var(--ink-deep);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .lf-closing {
+      padding: 3.5rem 0;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .lf-steps,
+      .found-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .found-card-stagger {
+        margin-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .main-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-link {
+        width: 100%;
+        text-align: left;
+      }
+
+      .lf-form-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="surface-ink">
+
+  <!-- ========================================================================
+       SHARED HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark" aria-label="NextStop Metro Home">
+        <span class="brand-badge" aria-hidden="true">NS</span>
+        <span class="brand-text">NEXTSTOP</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Dashboard</a>
+        <a href="booking.html" class="nav-link">Booking</a>
+        <a href="terminals.html" class="nav-link">Terminals</a>
+        <a href="lost-found.html" class="nav-link active" aria-current="page">Lost &amp; Found</a>
+        <a href="complaints.html" class="nav-link">Complaints</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 1: AMBER HERO & 3 INSTRUCTION STEPS
+         ====================================================================== -->
+    <section class="surface-amber lf-hero" aria-label="Lost and found instructions">
+      <div class="container">
+        <span class="editorial-sub anim-slide-up">station recovery desk</span>
+        <h1 class="display-title anim-slide-up anim-delay-1">
+          LOST<br>SOMETHING?
+        </h1>
+
+        <div class="lf-steps">
+          <div class="lf-step">
+            <span class="badge-square badge-ink">01</span>
+            <div>
+              <p class="label-small">Describe Item</p>
+              <p style="font-size: 0.9rem; font-weight: 600; margin-top: 0.25rem;">Note colour, size, and any distinct markings.</p>
+            </div>
+          </div>
+          <div class="lf-step">
+            <span class="badge-square badge-ink">02</span>
+            <div>
+              <p class="label-small">Select Station</p>
+              <p style="font-size: 0.9rem; font-weight: 600; margin-top: 0.25rem;">Pick the last platform or train stop where you saw it.</p>
+            </div>
+          </div>
+          <div class="lf-step">
+            <span class="badge-square badge-ink">03</span>
+            <div>
+              <p class="label-small">Check Listings</p>
+              <p style="font-size: 0.9rem; font-weight: 600; margin-top: 0.25rem;">Browse recently logged items below before visiting.</p>
+            </div>
+          </div>
+        </div>
+
+        <span class="tag-box tag-ink-solid">DEMO FORM. REPORTS ARE NOT SAVED OR SENT</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: INK SECTION WITH AMBER FORM CARD
+         ====================================================================== -->
+    <section class="surface-ink lf-form-section" aria-label="Report a lost item">
+      <div class="container">
+        <form class="lf-form-card" action="#" method="post">
+          <p class="label-small" style="margin-bottom: 0.4rem;">Recovery Log</p>
+          <h2 class="display-heading" style="font-size: clamp(2rem, 4.5vw, 3.5rem); margin-bottom: 1.75rem;">
+            REPORT A LOST ITEM
+          </h2>
+
+          <div class="field-group">
+            <label for="lostItemName" class="field-label">Item Name</label>
+            <input type="text" id="lostItemName" name="lostItemName" class="input-control" placeholder="e.g. Black leather wallet" required>
+          </div>
+
+          <div class="field-group">
+            <label for="lostItemDesc" class="field-label">Description</label>
+            <textarea id="lostItemDesc" name="lostItemDesc" class="input-control" placeholder="Include brand, colour, contents, or distinguishing marks" required></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="lastSeenStation" class="field-label">Last Seen Station</label>
+            <select id="lastSeenStation" name="lastSeenStation" class="input-control" required>
+              <option value="">Select station</option>
+              <option value="Saddar">Saddar</option>
+              <option value="Marrir">Marrir</option>
+              <option value="Liaquat Bagh">Liaquat Bagh</option>
+              <option value="Committee Chowk">Committee Chowk</option>
+              <option value="Faizabad">Faizabad</option>
+              <option value="Pak Secretariat">Pak Secretariat</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="lostContactInfo" class="field-label">Contact Information</label>
+            <input type="text" id="lostContactInfo" name="lostContactInfo" class="input-control" placeholder="Phone number or email address" required>
+          </div>
+
+          <button type="button" id="submitLostReport" class="btn btn-on-amber" style="width: 100%;">
+            <span>SUBMIT REPORT</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: RECENTLY FOUND BAND (AMBER, STAGGERED GRID)
+         ====================================================================== -->
+    <section class="surface-amber lf-found-section" aria-label="Recently found items">
+      <div class="container">
+        <span class="editorial-sub">sample station inventory</span>
+        <h2 class="display-heading">RECENTLY FOUND</h2>
+
+        <div class="found-grid">
+          <article class="card-on-amber">
+            <div class="found-thumb" aria-hidden="true">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FFA649" stroke-width="2">
+                <rect x="4" y="7" width="16" height="13" rx="2"/>
+                <path d="M8 7V5a4 4 0 0 1 8 0v2"/>
+              </svg>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="badge-square badge-ink">01</span>
+              <span class="label-small">12 NOV (SAMPLE)</span>
+            </div>
+            <h3 class="display-heading" style="font-size: 1.85rem; margin-bottom: 0.5rem;">CANVAS BACKPACK</h3>
+            <p style="font-size: 0.9rem; font-weight: 600; margin-bottom: 0.75rem;">
+              Navy blue daypack with brass zipper, left near Platform 2 bench.
+            </p>
+            <p class="label-small">Found at: Saddar</p>
+          </article>
+
+          <article class="card-on-amber found-card-stagger">
+            <div class="found-thumb" aria-hidden="true">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FFA649" stroke-width="2">
+                <circle cx="12" cy="12" r="7"/>
+                <polyline points="12,8 12,12 15,14"/>
+              </svg>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="badge-square badge-ink">02</span>
+              <span class="label-small">11 NOV (SAMPLE)</span>
+            </div>
+            <h3 class="display-heading" style="font-size: 1.85rem; margin-bottom: 0.5rem;">SILVER WRISTWATCH</h3>
+            <p style="font-size: 0.9rem; font-weight: 600; margin-bottom: 0.75rem;">
+              Analog metal-strap watch recovered at north exit turnstile.
+            </p>
+            <p class="label-small">Found at: Faizabad</p>
+          </article>
+
+          <article class="card-on-amber">
+            <div class="found-thumb" aria-hidden="true">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FFA649" stroke-width="2">
+                <path d="M12 2a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/>
+                <path d="M12 11v8a2 2 0 0 1-4 0"/>
+              </svg>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="badge-square badge-ink">03</span>
+              <span class="label-small">10 NOV (SAMPLE)</span>
+            </div>
+            <h3 class="display-heading" style="font-size: 1.85rem; margin-bottom: 0.5rem;">FOLDING UMBRELLA</h3>
+            <p style="font-size: 0.9rem; font-weight: 600; margin-bottom: 0.75rem;">
+              Compact amber-handle umbrella found inside Coach 03.
+            </p>
+            <p class="label-small">Found at: Pak Secretariat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: CLOSING BLOCK (INK)
+         ====================================================================== -->
+    <section class="surface-ink lf-closing" aria-label="Claiming instructions">
+      <div class="container">
+        <div class="card-on-ink" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+          <div>
+            <p class="label-small" style="margin-bottom: 0.4rem;">Administration Desk</p>
+            <h2 class="display-heading" style="font-size: clamp(1.75rem, 3.5vw, 2.75rem);">
+              To claim an item, please contact metro administration.
+            </h2>
+          </div>
+          <div style="text-align: left;">
+            <p class="label-small">Sample Contact Line</p>
+            <p style="font-weight: 700; font-size: 1.15rem; margin-top: 0.25rem;">0800-000-000 (SAMPLE)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-watermark" aria-hidden="true">NEXTSTOP</div>
+      <div class="footer-bar">
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="index.html">Dashboard</a>
+          <a href="booking.html">Booking</a>
+          <a href="terminals.html">Terminals</a>
+          <a href="lost-found.html">Lost &amp; Found</a>
+          <a href="complaints.html">Complaints</a>
+        </nav>
+        <p class="footer-disclaimer">Front-end demo project. Not a real transport service.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
